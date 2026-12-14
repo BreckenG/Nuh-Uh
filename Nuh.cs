@@ -157,7 +157,7 @@ public static class Nuh
 			guy.Heat = Math.Max( 0, guy.Heat - ( Now - guy.HeatAt ) ) + weight;
 			guy.HeatAt = Now;
 			guy.Hits[(int)kind] += weight;
-			if ( guy.Heat < 30 )
+			if ( guy.Heat < 29.5 )
 				return;
 		}
 		Cook( actor, reason, kind );
