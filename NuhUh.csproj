@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<LangVersion>10</LangVersion>
+	</PropertyGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="ophanim.png" LogicalName="ophanim.png" />
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+	</ItemGroup>
+	<ItemDefinitionGroup>
+		<Reference Private="false" />
+	</ItemDefinitionGroup>
+	<ItemGroup>
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/BepInEx/core/0Harmony.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/BepInEx/core/BepInEx.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/Assembly-CSharp.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/Photon3Unity3D.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/PhotonRealtime.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/PhotonUnityNetworking.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/PhotonVoice.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/PhotonVoice.API.dll" Publicize="true" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.CoreModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.AudioModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.PhysicsModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.ParticleSystemModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.ImageConversionModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.XRModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.VRModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.SubsystemsModule.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.UI.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/Unity.TextMeshPro.dll" />
+		<Reference Include="/home/brecken/.local/share/Steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/Unity.Mathematics.dll" />
+	</ItemGroup>
+</Project>
