@@ -839,6 +839,19 @@ public static class Laggy
 		marked.Clear();
 		emitters.Clear();
 		actors.Clear();
+		order.Clear();
+		stack.Clear();
+		comps.Clear();
+		seen.Clear();
+		worn.Clear();
+		emitList.Clear();
+		views = default;
+		readingViews = false;
+		thing = default;
+		pile = null;
+		myRig = null;
+		skin = null;
+		voice = null;
 		looking = active = false;
 		nextLook = chonkUntil = 0;
 	}
@@ -891,7 +904,7 @@ public static class Laggy
 		for ( var i = 0; i < Math.Min( 64, rigs.Count ); i++ )
 		{
 			var rig = rigs[i];
-			if ( !rig.gameObject.activeInHierarchy )
+			if ( !rig || !rig.gameObject.activeInHierarchy )
 				continue;
 			if ( rig.isOfflineVRRig )
 			{
@@ -937,6 +950,8 @@ public static class Laggy
 		if ( !emitters.Contains( e ) )
 			return;
 		var systems = e.particles;
+		if ( systems == null )
+			return;
 		for ( var i = 0; i < Math.Min( 64, systems.Count ); i++ )
 		{
 			var ps = systems[i];
@@ -1003,7 +1018,8 @@ public static class Laggy
 	{
 		if ( !thing.obj || !thing.obj.activeInHierarchy || thing.actor == Nuh.MyNumber )
 		{
-			if ( thing.kind is ThingKind.Rope or ThingKind.Piece or ThingKind.Borrowed )
+			if ( thing.kind is ThingKind.Rope or ThingKind.Piece or ThingKind.Borrowed &&
+				marked.TryGetValue( thing.obj, out var old ) && old.actor == thing.actor && old.kind == thing.kind )
 				Forget( thing.obj );
 			return false;
 		}

@@ -6,7 +6,7 @@ using BepInEx.Logging;
 
 namespace NuhUh;
 
-[BepInPlugin( "com.ophanim.nuhuh", "Nuh Uh", "1.0.0" )]
+[BepInPlugin( "com.ophanim.nuhuh", "Nuh Uh", "1.0.1" )]
 public class Plugin : BaseUnityPlugin
 {
 	public static ManualLogSource Yap;
@@ -21,10 +21,21 @@ public class Plugin : BaseUnityPlugin
 		foreach ( var t in AccessTools.GetTypesFromAssembly( typeof( Plugin ).Assembly ) )
 			try { H.CreateClassProcessor( t ).Patch(); }
 			catch ( Exception ex ) { Yap.LogWarning( "patch failed " + t.Name + ": " + ex.Message ); }
-		foreach (var init in new Action[] { RefDoSmth.Init, Laggy.Init, Packets.Init, Rpcs.Init, Rigs.Init, Stuff.Init,
-			Mic.Init })
+		foreach ( var init in new Action[] { RefDoSmth.Init, Laggy.Init, Packets.Init, Rpcs.Init, Rigs.Init, Stuff.Init,
+			Mic.Init } )
 			try { init(); }
-			catch (Exception ex) { Yap.LogWarning( $"{init.Method.DeclaringType.Name} init failed: {ex}" ); }
+			catch ( Exception ex ) { Yap.LogWarning( $"{init.Method.DeclaringType.Name} init failed: {ex}" ); }
+	}
+
+	void OnEnable()
+	{
+		Nuh.NewRoom += Blocks.Reset;
+	}
+
+	void OnDisable()
+	{
+		Nuh.NewRoom -= Blocks.Reset;
+		Blocks.Reset();
 	}
 
 	void Update()
@@ -34,6 +45,11 @@ public class Plugin : BaseUnityPlugin
 		{
 			lastRoom = room;
 			Nuh.Fresh();
+		}
+		if ( room != null && !PhotonNetwork.OfflineMode )
+		{
+			try { Blocks.Tick(); }
+			catch ( Exception e ) { Nuh.Eat( e, "blocks" ); }
 		}
 		if ( room == null || Nuh.Now < nextClean )
 			return;

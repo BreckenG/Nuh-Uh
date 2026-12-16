@@ -34,6 +34,7 @@ public static class Nuh
 	static readonly Dictionary<int, Dude> Peers = new();
 	static readonly Dictionary<(int, string), (double, double, double)> Buckets = new();
 	static readonly Dictionary<string, Dictionary<int, double>> Seen = new();
+	static readonly Dictionary<string, double> QuietUntil = new();
 	static readonly Dictionary<string, double> LastLog = new();
 	static readonly HashSet<string> Skids = new();
 	static readonly HashSet<int> Warned = new();
@@ -187,18 +188,22 @@ public static class Nuh
 	{
 		if ( !Seen.TryGetValue( reason, out var who ) )
 			Seen[reason] = who = new Dictionary<int, double>();
-		if ( who == null )
-			return true;
+		var now = Now;
+		who[actor] = now;
 		var recent = 0;
-		who[actor] = Now;
 		foreach ( var t in who.Values )
-			recent += Now - t < 10 ? 1 : 0;
+			if ( now - t < 10 )
+				recent++;
+		var quiet = QuietUntil.TryGetValue( reason, out var until ) && now < until;
 		if ( recent < Math.Max( 3, ( PhotonNetwork.CurrentRoom?.PlayerCount ?? 0 ) / 2 ) )
-			return false;
-		foreach ( var id in who.Keys )
-			Get( id ).Heat = 0;
-		Seen[reason] = null;
-		Yap( "shrug:" + reason, "ignoring " + reason + " now, " + recent + " people did it in 10s" );
+			return quiet;
+		QuietUntil[reason] = now + 10;
+		if ( quiet )
+			return true;
+		foreach ( var pair in who )
+			if ( now - pair.Value < 10 && Peers.TryGetValue( pair.Key, out var guy ) )
+				guy.Heat = 0;
+		Yap( "shrug:" + reason, "ignoring " + reason + " for 10s, " + recent + " people did it" );
 		return true;
 	}
 
@@ -245,6 +250,8 @@ public static class Nuh
 				if (!InRoom(others, key.Item1))
 					GoneBuckets.Add(key);
 			foreach (var id in Gone) {
+				foreach ( var who in Seen.Values )
+					who.Remove( id );
 				Peers.Remove(id);
 				Warned.Remove(id);
 			}
@@ -269,10 +276,18 @@ public static class Nuh
 			Peers.Clear();
 			Buckets.Clear();
 			Seen.Clear();
+			QuietUntil.Clear();
 			Warned.Clear();
 			roomCpu = 0;
 		}
-		NewRoom?.Invoke();
+		lock ( LastLog )
+			LastLog.Clear();
+		var resets = NewRoom;
+		if ( resets == null )
+			return;
+		foreach ( Action reset in resets.GetInvocationList() )
+			try { reset(); }
+			catch ( Exception e ) { Eat( e, "room " + reset.Method.Name ); }
 	}
 
 	public static void Yap( string key, string msg )

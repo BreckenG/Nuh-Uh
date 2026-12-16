@@ -740,6 +740,10 @@ public static class Stuff
 		{
 			if ( !newParentPiece || !PhotonNetwork.InRoom || PhotonNetwork.OfflineMode )
 				return true;
+			var above = 0;
+			for ( var p = newParentPiece; p; p = p.parentPiece )
+				if ( p == __instance || ++above >= MaxDepth )
+					return false;
 			if ( inRpc == 0 )
 			{
 				var table = __instance.GetTable();
@@ -747,10 +751,6 @@ public static class Stuff
 					return true;
 			}
 
-			var above = 0;
-			for ( var p = newParentPiece; p; p = p.parentPiece )
-				if ( p == __instance || ++above >= MaxDepth )
-					return false;
 			var piece = __instance;
 			var depth = above + 1;
 			for ( var steps = 0; ++steps <= MaxWalk && depth <= MaxDepth; )
